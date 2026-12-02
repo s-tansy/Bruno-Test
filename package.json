@@ -1,0 +1,15 @@
+{
+  "name": "bruno",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "cd Bruno-CLI && bru run --env dev"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@usebruno/cli": "^4.4.0"
+  }
+}

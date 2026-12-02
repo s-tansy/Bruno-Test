@@ -1,0 +1,44 @@
+info:
+  name: PostDemo
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{host}}/posts"
+  body:
+    type: json
+    data: |-
+      {
+      "title": "foo",
+      "body": "bar",
+      "userId": 1
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        test("res.status should be 200", function() {
+          const data = res.getBody();
+          expect(res.getStatus()).to.equal(201);
+        });
+        test("res.body should be correct", function() {
+          const data = res.getBody();
+        expect(data.title).to.equal('foo');
+        });
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+    - expression: res.body.title
+      operator: eq
+      value: foo
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
